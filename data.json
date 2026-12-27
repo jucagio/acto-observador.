@@ -1,0 +1,236 @@
+{
+ "at": "2026-12-27T11:36:11Z",
+ "trm": "$3.386,60",
+ "metodo": "Ancla de precio",
+ "industriaHoy": "Domingo de Feria de Cali, sin anuncios",
+ "economiaHoy": "Sin mercado; nueva TRM desde el martes",
+ "negociosHoy": "",
+ "trmSerie": [
+  {
+   "dia": "16 dic",
+   "valor": 3505.18
+  },
+  {
+   "dia": "17 dic",
+   "valor": 3476.11
+  },
+  {
+   "dia": "18 dic",
+   "valor": 3459.43
+  },
+  {
+   "dia": "19 dic",
+   "valor": 3445.69
+  },
+  {
+   "dia": "22 dic",
+   "valor": 3405.82
+  },
+  {
+   "dia": "23 dic",
+   "valor": 3472.7
+  },
+  {
+   "dia": "24 dic",
+   "valor": 3450.9
+  },
+  {
+   "dia": "25 dic",
+   "valor": 3386.6
+  }
+ ],
+ "industria": [
+  {
+   "titulo": "La industria del Valle produce 4,6 % más",
+   "nota": "Es el dato de octubre frente a un año atrás. En el país la producción no creció. Las ventas del Valle subieron 1,1 %.",
+   "fuente": "El País, 16 dic",
+   "url": "https://www.elpais.com.co/economia/cifras-de-la-industria-y-el-comercio-del-valle-fueron-positivas-para-el-mes-de-octubre-de-2026-este-es-el-reporte-1516.html"
+  },
+  {
+   "titulo": "Exportaciones del Valle suben 2,4 % en 2026",
+   "nota": "Lideran azúcar, dulces, químicos y medicamentos, según la Gobernación. Son productos que llevan lote y fecha.",
+   "fuente": "El País, 18 dic",
+   "url": "https://www.elpais.com.co/valle/exportaciones-del-valle-del-cauca-crecieron-en-mas-de-us2200-millones-estos-son-los-productos-que-impulsaron-los-resultados-1736.html"
+  },
+  {
+   "titulo": "Planta austriaca de empaques para Villa Rica",
+   "nota": "Fabricará empaques para huevos en el norte del Cauca. El proyecto lo acompaña Invest Pacific.",
+   "fuente": "El País, 14 dic",
+   "url": "https://www.elpais.com.co/economia/proyectos-de-china-alemania-y-ee-uu-estan-aterrizando-en-el-valle-del-cauca-asi-esta-el-mapa-de-la-inversion-1340.html"
+  },
+  {
+   "titulo": "Molpack suma una línea de empaques en Buga",
+   "nota": "La firma venezolana amplía su operación. En la misma ciudad, la alemana Hanke montará una planta de biogás.",
+   "fuente": "El País, 14 dic",
+   "url": "https://www.elpais.com.co/economia/proyectos-de-china-alemania-y-ee-uu-estan-aterrizando-en-el-valle-del-cauca-asi-esta-el-mapa-de-la-inversion-1340.html"
+  },
+  {
+   "titulo": "Invest Pacific: 19 proyectos, US$115 millones",
+   "nota": "Es el balance de 2026, con 1.714 empleos directos. Ocho proyectos van para Cali; hay manufactura, empaques y logística.",
+   "fuente": "Invest Pacific, 16 dic",
+   "url": "https://www.investpacific.org/en/information-center/events/cali-lays-out-its-transformation-plans-in-the-wake-of-the-earthquake/"
+  }
+ ],
+ "economia": [
+  {
+   "titulo": "La TRM sigue en $3.386,60 hasta el lunes",
+   "nota": "Bajó $64,30 frente al jueves 24. La tasa nueva se conoce el lunes en la tarde y rige el martes 29.",
+   "fuente": "Teleantioquia, 27 dic",
+   "url": ""
+  },
+  {
+   "titulo": "Ley de Rescate: +0,70 puntos de inflación",
+   "nota": "Es el tope según Andrés Pardo para 2027. Pesan combustibles y energía. La tasa del Emisor está en 12,5 %.",
+   "fuente": "La República, 26 dic",
+   "url": "https://www.larepublica.co/economia/ley-de-rescate-economico-podria-sumar-hasta-0-70-puntos-a-la-inflacion-de-2027-4554679"
+  },
+  {
+   "titulo": "Térmicas dan casi la mitad de la energía",
+   "nota": "Generaron 102 de 207 GWh el día 25. A los embalses entra 38 % del agua normal; están al 71 %.",
+   "fuente": "La República, 26 dic",
+   "url": "https://www.larepublica.co/economia/termoelectricas-aportaron-casi-mitad-de-toda-la-luz-de-colombia-durante-navidad-4554714"
+  },
+  {
+   "titulo": "La inversión cae a 16,9 % del PIB en 2026",
+   "nota": "En 2015 era 23,6 %. Este año se anunciaron US$43.205 millones, pero falta ver cuánto se ejecuta.",
+   "fuente": "La República, 24 dic",
+   "url": "https://www.larepublica.co/economia/conozca-los-siete-factores-que-pondran-a-prueba-la-economia-colombiana-en-2027-4554151"
+  },
+  {
+   "titulo": "Brent cierra en US$90,80 antes de Navidad",
+   "nota": "Subió 0,15 % el jueves 24. En la bolsa local, el fondo Icolcap ganó 0,52 % ese día.",
+   "fuente": "La República, 24 dic",
+   "url": "https://www.larepublica.co/"
+  }
+ ],
+ "negocios": [
+  {
+   "titulo": "Método: ancla con el costo del cliente",
+   "nota": "Quien pone la primera cifra marca el rango. Empieza por lo que pierde en reprocesos al año y luego da tu precio.",
+   "fuente": "Semana de anclaje",
+   "url": ""
+  },
+  {
+   "titulo": "Caso: EE. UU. y China alargan su tregua",
+   "nota": "Va hasta el 10 de julio de 2027. Partieron de aranceles de más de 100 %: esa ancla alta hace ver bajo lo de hoy.",
+   "fuente": "Primicias, 23 dic",
+   "url": ""
+  },
+  {
+   "titulo": "Cómo anclar según el perfil DISC",
+   "nota": "D: pérdida total al año. I: una historia de mejora. S: el riesgo de seguir igual, con calma. C: la fórmula y sus datos.",
+   "fuente": "Para tu venta",
+   "url": ""
+  },
+  {
+   "titulo": "Inglés: ancla con el costo de un retiro",
+   "nota": "Let's start with what a product recall costs you. Quiere decir: partamos de lo que le cuesta retirar un producto.",
+   "fuente": "Inglés técnico de ventas",
+   "url": ""
+  }
+ ],
+ "decIndustria": [
+  {
+   "titulo": "Se elimina el impuesto al plástico desechable",
+   "estado": "Ya rige",
+   "nota": "Era de $2,62 por gramo en empaque de un solo uso. Desde 2028 paga impuesto al carbono.",
+   "beneficia": "quien envasa en plástico y fabrica empaques",
+   "perjudica": "fabricantes de plástico, desde 2028",
+   "igual": "",
+   "fuente": "Portafolio, 20 dic",
+   "url": "https://www.portafolio.co/economia/reforma-tributaria/impuesto-a-plasticos-de-un-solo-uso-cuesta-2-62-por-gramo-congreso-aprobo-eliminarlo-en-la-ley-de-rescate-508671"
+  },
+  {
+   "titulo": "Bebidas azucaradas: hasta $72 por 100 ml",
+   "estado": "Desde enero de 2027",
+   "nota": "Pagan $43 de 4 a 9 gramos de azúcar añadido y $72 desde 9 gramos, por cada 100 ml.",
+   "beneficia": "",
+   "perjudica": "embotelladoras de gaseosas y jugos con azúcar",
+   "igual": "bebidas con menos de 4 gramos",
+   "fuente": "El Tiempo, 21 dic",
+   "url": "https://www.eltiempo.com/datos/licores-cerveza-y-cigarrillos-subirian-con-la-ley-de-rescate-calcule-cuanto-cambia-su-gasto-del-mes-3611040"
+  },
+  {
+   "titulo": "Renta del 20 % a plantas nuevas tras el sismo",
+   "estado": "Falta reglamento",
+   "nota": "El Decreto 1413 fijó la tarifa. Un borrador exige unos $123.079 millones en manufactura.",
+   "beneficia": "manufactura y agroindustria que inviertan",
+   "perjudica": "",
+   "igual": "proyectos bajo ese monto",
+   "fuente": "Valora, 4 dic",
+   "url": "https://www.valoraanalitik.com/gobierno-de-la-espriella-prepara-decreto-para-que-empresas-puedan-pagar-menos-impuesto-de-renta/"
+  },
+  {
+   "titulo": "Fuerza pública custodia la Panamericana",
+   "estado": "En marcha",
+   "nota": "Cubre Cali, Popayán, Pasto y Rumichaca. El paso Popayán-Pasto reabrió el 24 de diciembre.",
+   "beneficia": "transportadores e industria de Cauca y Nariño",
+   "perjudica": "",
+   "igual": "",
+   "fuente": "Minuto30, 20 dic",
+   "url": ""
+  },
+  {
+   "titulo": "Ecuador: estudian reabrir pasos fronterizos",
+   "estado": "En estudio",
+   "nota": "El canciller Bula se reunió en Quito con el presidente Noboa. Aún no hay fecha.",
+   "beneficia": "exportadores y transportadores de Nariño",
+   "perjudica": "",
+   "igual": "",
+   "fuente": "El Tiempo, 22 dic",
+   "url": "https://www.eltiempo.com/politica/gobierno/canciller-omar-bula-se-reunio-con-el-presidente-de-ecuador-daniel-noboa-se-evalua-la-reapertura-de-pasos-fronterizos-3611334"
+  }
+ ],
+ "decEconomia": [
+  {
+   "titulo": "Ordenan bajar 40 % el costo del Estado",
+   "estado": "Faltan decretos",
+   "nota": "El memorando del 26 de diciembre pide fusionar o cerrar entidades. Hay plazo hasta junio de 2027.",
+   "beneficia": "",
+   "perjudica": "contratistas y empleados del Estado",
+   "igual": "",
+   "fuente": "La República, 26 dic",
+   "url": "https://www.larepublica.co/economia/abelardo-de-la-espriella-ordena-reducir-40-el-costo-burocratico-del-estado-4554755"
+  },
+  {
+   "titulo": "Empresas grandes pagarán 40 % de renta",
+   "estado": "En 2027 y 2028",
+   "nota": "La Ley 2646 suma 5 puntos a la tarifa de 35 % desde $2.116 millones de renta gravable.",
+   "beneficia": "",
+   "perjudica": "empresas con renta desde $2.116 millones",
+   "igual": "las demás siguen en 35 %",
+   "fuente": "La República, 25 dic",
+   "url": "https://www.larepublica.co/economia/nuevos-impuestos-comenzaran-a-regir-desde-enero-de-2027-y-este-sera-su-calendario-4554628"
+  },
+  {
+   "titulo": "Salario mínimo 2027 queda en $1.927.746",
+   "estado": "Desde enero de 2027",
+   "nota": "El Decreto 1985 lo sube 10,1 %. El auxilio de transporte sube 18,1 %, a $294.254.",
+   "beneficia": "quienes ganan el mínimo",
+   "perjudica": "empresas con mucha mano de obra",
+   "igual": "",
+   "fuente": "El Tiempo, 23 dic",
+   "url": "https://www.eltiempo.com/economia/sectores/gobierno-de-de-la-espriella-expidio-decreto-que-oficializa-aumento-del-salario-minimo-para-2027-en-colombia-asi-quedo-y-fecha-desde-la-que-aplicara-3611671"
+  },
+  {
+   "titulo": "Sube el aporte a salud, hasta 6,5 %",
+   "estado": "Desde enero de 2027",
+   "nota": "El trabajador pasa de 4 % a un máximo de 6,5 %. El independiente, de 12,5 % a un máximo de 14 %.",
+   "beneficia": "",
+   "perjudica": "salarios medios y altos; independientes",
+   "igual": "quien gana hasta 3 SMMLV",
+   "fuente": "La República, 22 dic",
+   "url": "https://www.larepublica.co/especiales/la-cascada-tributaria/la-tributaria-aumentara-hasta-6-5-aportes-de-los-trabajadores-a-la-salud-4551935"
+  },
+  {
+   "titulo": "Valle perdona intereses de mora",
+   "estado": "Vence el 31 dic",
+   "nota": "La Ordenanza 019 quita 100 % de intereses y sanciones en vehículo, registro y estampillas.",
+   "beneficia": "deudores del Valle y damnificados",
+   "perjudica": "",
+   "igual": "",
+   "fuente": "El País, 7 nov",
+   "url": "https://www.elpais.com.co/valle/valle-del-cauca-aprobo-alivios-tributarios-para-morosos-y-damnificados-por-el-terremoto-hasta-cuando-aplican-0643.html"
+  }
+ ]
+}

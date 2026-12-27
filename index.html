@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Acto Observador</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=League+Gothic&family=Rye&family=Ultra&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--ink:#130c06;--paper:#dcd1b7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#1a1109}
+body{color:var(--ink);font:17px/1.5 "Old Standard TT",Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,dl,dd{margin:0}
+/* Three pages side by side: the finger turns them. Each one scrolls down on its own. */
+#pager{display:flex;height:100vh;height:100dvh;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+#pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;perspective:1500px}
+.leaf{height:100%;overflow:hidden auto;overscroll-behavior-y:contain;background:#cfc4a8 url(news.jpg) 50% 0/100% auto local;scrollbar-width:none}
+.leaf::-webkit-scrollbar{display:none}
+.burn,.fold{position:absolute;inset:0;pointer-events:none}
+.burn{box-shadow:inset 0 0 14px rgba(44,32,14,.7),inset 0 0 70px rgba(74,56,26,.42),inset 0 1.5px 0 rgba(255,252,238,.55),inset 1.5px 0 0 rgba(255,252,238,.4)}
+.p1 .leaf{background-position-y:-38vh}.p2 .leaf{background-position-y:-90vh}
+.fold{opacity:0;background:linear-gradient(90deg,rgba(20,10,2,.75),rgba(20,10,2,.1) 60%)}
+.sheet{max-width:760px;margin:auto;padding:0 12px 14px}
+.leaf{padding:9px}.sheet{border:1px solid var(--ink);outline:3px solid var(--ink);outline-offset:2px;padding-top:8px;min-height:100%}
+.p0{--fill:#1450d2;--face:"Alfa Slab One"}.p1{--fill:#0a7a38;--face:"Abril Fatface"}.p2{--fill:#c01a19;--face:"Chonburi"}
+.ears{display:flex;justify-content:space-between;font-size:12.5px;line-height:1.2;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.mast{display:flex;align-items:center;justify-content:space-between;font:400 40px/1.12 Rye,'Old Standard TT',serif;white-space:nowrap;padding:3px 0 0}.mast>*{flex:none}
+.eye{width:1.45em;flex:none}
+.lid{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
+/* Black wood type with its color inlaid. */
+.name{margin:6px 0 0}.name svg{display:block;width:97%}
+.big span{display:block;width:max-content}
+.rule{height:10px;border-block:5px solid var(--ink);border-bottom-width:1px;margin:6px 0 0}
+.index{display:flex;align-items:center;justify-content:space-between;border-block:5px solid var(--ink);margin-top:20px;padding:6px 2px;font:400 16px/1 Rye,serif}.index strong{font:400 23px/1 "Alfa Slab One",serif;margin:0 auto 0 4px}.index strong:last-child{margin-right:0}.index b{font-weight:400;text-decoration:underline 3px;text-underline-offset:4px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:3px solid var(--ink);margin-bottom:10px}
+.strip>div{padding:5px 7px 6px;font-size:13px;line-height:1.18}.strip>div+div{border-left:1px solid var(--ink)}.strip b{display:block;font:400 17px/1.05 "League Gothic",Impact,sans-serif;letter-spacing:.02em}.strip .black{background:var(--ink);color:#e9dfc6}
+.tag{display:flex;align-items:center;gap:8px}.tag span{background:var(--ink);color:#e9dfc6;font:400 17px/1 Rye,serif;padding:4px 10px 5px}
+.hand{width:44px;fill:currentColor;flex:none}
+.big{font-weight:400;margin:6px 0 8px;overflow:hidden;color:#0d0805}
+.big span{display:block;width:max-content;white-space:nowrap;transform-origin:0 50%;animation:ink .7s both}
+.cut0{font-family:"Alfa Slab One",serif;line-height:1.02;transform:scaleX(.6)}.cut1{font-family:"League Gothic",Impact,sans-serif;line-height:1.02;transform:scaleX(1.15)}.cut2{font-family:Ultra,serif;line-height:1.08;transform:scaleX(.5)}
+.high{padding-top:.17em}
+.pair{display:flex;gap:7px;align-items:stretch}.beside{writing-mode:vertical-rl;transform:rotate(180deg);font:400 27px/1 "Alfa Slab One",serif;text-align:center;border-inline:1px solid var(--ink);padding:0 3px;white-space:nowrap}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-10% -5% -20% -5%)}}
+img{display:block;width:100%;height:auto;background:#111}
+.frame{flex:1;border:4px solid var(--ink);box-shadow:2px 5px 12px 1px rgba(40,28,10,.5)}
+.frame img{aspect-ratio:6/5}
+.state{display:inline-block;border:2px solid var(--ink);padding:1px 7px;font-weight:700;font-size:13.5px;line-height:1.25;margin-bottom:6px}
+.text{margin-top:12px}.note{font-size:17px;line-height:1.36;columns:2;column-gap:17px;column-rule:1px solid var(--ink);hyphens:auto}
+.note::first-letter{font:400 46px/40px "Alfa Slab One",serif;float:left;background:var(--ink);color:#e9dfc6;padding:4px 7px 5px;margin:3px 7px 0 0}
+.act{display:flex;align-items:stretch;margin-top:12px;border:3px solid var(--ink);font-weight:700;font-size:18px;line-height:1.22}.act b{background:var(--ink);color:#e9dfc6;font:400 19px/1 Rye,serif;display:grid;place-items:center;padding:8px 10px;text-align:center;width:92px;flex:none}.act span{padding:8px 11px}
+.src{margin-top:8px;font-style:italic}.src a{color:inherit;display:inline-block;padding-block:9px}
+.sec{display:flex;align-items:center;gap:10px;background:var(--ink);color:#e9dfc6;font:400 23px/1 Rye,serif;padding:7px 10px 9px;margin:20px 0 0}
+.list{columns:2;column-gap:19px;column-rule:1px solid var(--ink)}
+.list button{display:block;width:100%;break-inside:avoid;padding:11px 0 12px;border-bottom:3px double var(--ink)}
+.pic{border:3px solid var(--ink);margin:0 0 8px}
+.list h3{font-weight:400;margin:0 0 7px;text-transform:uppercase;overflow-wrap:break-word}
+.way0 h3{font:400 29px/1 "League Gothic",Impact,sans-serif}.way1 h3{font:400 17.5px/1.1 "Abril Fatface",serif;background:var(--ink);color:#e9dfc6;padding:7px 8px 8px}.way2 h3{font:400 18.5px/1.08 "Abril Fatface",serif;border-block:3px solid var(--ink);padding:5px 0 6px}.way3 h3{font:400 29px/1 "League Gothic",Impact,sans-serif;text-align:center;border-top:5px solid var(--ink);padding-top:5px}
+.list p{font-size:15px;line-height:1.3;hyphens:auto}.frame img{height:100%;object-fit:cover}
+.list p::first-letter{font:400 31px/27px "Alfa Slab One",serif;float:left;padding:2px 5px 0 0}
+.who{display:grid;gap:7px;margin-top:9px;font-size:15px;line-height:1.25}
+.who div{border-top:1px solid var(--ink);padding-top:6px}
+.who dt{font-weight:700;display:flex;gap:6px;align-items:center}.who svg{width:16px;flex:none}
+.msg{padding:40px 20px;text-align:center}
+@media(min-width:700px){.frame img{aspect-ratio:6/5}.list{columns:3}.big span{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="pager" tabindex="-1"></main>
+<script>
+{
+// The three mastheads stand at once, open at this page's own section; the news come after.
+const N=['Industria','Economía','Negocios'],pager=document.getElementById('pager');
+// Each letter is black, and its color runs inside the stroke, like inlaid wood type (Alfa Slab One, Abril Fatface, Chonburi, SIL OFL).
+const TYPE=[{"w":642,"c":"#1F55E0","s":27,"d":["M6.5 102.2V81.5H12.8V24.7H6.5V4H54.5V24.7H48.2V81.5H54.5V102.2Z","M145 81.5V102.2H105.1V81.5H110.4V60.8Q110.4 56.7 108.7 54.7Q106.9 52.7 103.4 52.7Q95.8 52.7 95.8 60.8V81.5H101.1V102.2H61.2V81.5H66.8V52.7H61.2V32H95.8V41.9Q104.9 30.3 118.5 30.3Q129 30.3 134.2 36.8Q139.5 43.4 139.5 54.9V81.5Z","M150 67.1Q150 49.5 156.5 39.9Q163 30.3 175.8 30.3Q182.3 30.3 187.3 33.4Q192.3 36.6 195.4 40.6V24.7H188V4H224.5V81.5H230V102.2H195.4V93.6Q192.3 97.7 187.3 100.8Q182.3 104 175.8 104Q163 104 156.5 94.4Q150 84.8 150 67.1ZM195.4 73.4V60.8Q195.4 56.7 193.6 54.7Q191.8 52.7 188.1 52.7Q184.4 52.7 182.6 54.7Q180.8 56.7 180.8 60.8V73.4Q180.8 77.6 182.6 79.6Q184.4 81.5 188.1 81.5Q191.8 81.5 193.6 79.6Q195.4 77.6 195.4 73.4Z","M319 81.5V102.2H284.4V92.4Q275.3 104 261.7 104Q251.2 104 246 97.4Q240.7 90.9 240.7 79.4V52.7H235.2V32H269.8V73.4Q269.8 77.6 271.6 79.6Q273.4 81.5 277.1 81.5Q280.8 81.5 282.6 79.6Q284.4 77.6 284.4 73.4V52.7H277.6V32H313.5V81.5Z","M324.5 98.9V80.3H344.9V81.5Q344.9 87.6 352.6 87.6Q359.4 87.6 359.4 82.9Q359.4 80.4 357.5 79.1Q355.5 77.9 350.6 77L344.3 75.8Q324.5 72.3 324.5 53.4Q324.5 42.4 332.8 36.3Q341.1 30.3 355.3 30.3Q371 30.3 381.9 35.6V53.1H362.7V51.9Q362.7 49.3 361 48Q359.3 46.7 356 46.7Q349.7 46.7 349.7 50.7Q349.7 52.9 351.5 54Q353.2 55.1 357.9 56.1L365.1 57.5Q376.3 59.7 381.1 65.5Q385.9 71.3 385.9 80.4Q385.9 91.9 377.9 97.9Q369.9 104 355.1 104Q339.2 104 324.5 98.9Z","M396.2 75.6V52.7H390.6V32Q395.4 32 397.8 29.6Q400.2 27.1 400.2 22.8V17.1H427V32H444V52.7H427V73.4Q427 77.6 428.8 79.6Q430.6 81.5 434.3 81.5Q439.1 81.5 444.8 80.4V100.2Q441.2 101.6 435.2 102.8Q429.3 104 423.1 104Q409.7 104 402.9 97.5Q396.2 91 396.2 75.6Z","M513.2 32V56.1Q508 54 502.1 54Q494.2 54 489.9 58.2Q485.6 62.3 485.6 70.5V81.5H496.9V102.2H451V81.5H456.5V52.7H451V32H485.6V41.2Q489.1 35.9 493.6 33.1Q498.2 30.3 504.6 30.3Q507.2 30.3 509.4 30.8Q511.7 31.3 513.2 32Z","M525.2 25.1V4H551V25.1ZM519.2 102.2V81.5H524.7V52.7H519.2V32H553.7V81.5H559.3V102.2Z","M638.3 81.5V102.2H605V93.6Q602.2 97.7 597.2 100.8Q592.3 104 585.1 104Q575.6 104 570.2 98.9Q564.7 93.9 564.7 84.7Q564.7 60.8 605.3 60.2Q604.9 55.9 602 54.3Q599.1 52.7 592.1 52.7Q586.4 52.7 579.9 53.9Q573.4 55.1 568 57.2V33.9Q574.7 32.3 582.5 31.3Q590.4 30.3 597.8 30.3Q616.6 30.3 624.7 37.1Q632.8 43.9 632.8 58.2V81.5ZM605 72.7Q599.3 72.7 596.2 74.2Q593.1 75.7 593.1 79.3Q593.1 81.4 594.5 82.7Q595.8 84.1 598.2 84.1Q601.5 84.1 603.2 81.3Q605 78.5 605 73.4Z"]},{"w":622,"c":"#0E9447","s":17,"d":["M6.8 10.6H75.2L76.5 36.7H74.1Q68.6 23.4 62.5 18.4Q56.5 13.5 44.8 13.5H40.2V54.1H44.6Q50.8 54.1 55 49.5Q59.2 44.8 61 36.9H62.9V75.9H60.7Q58.3 66 54.3 61.8Q50.3 57.6 43.3 57.6H40.2V99.8H45.2Q57.3 99.8 65.8 92.6Q74.2 85.3 77.4 74H80L79 102.7H6.8V99.8H14.5V13.5H6.8Z","M126.2 41.1Q120.4 41.1 117.9 47.4Q115.4 53.8 115.4 68.4V75.2Q115.4 88.2 118.3 93.9Q121.2 99.5 129 99.5Q136.7 99.5 141.3 94.3Q145.9 89 147.2 82.3L149.6 82.6Q147.1 93.9 140.4 98.9Q133.6 104 121.6 104Q106.3 104 98.2 95.8Q90 87.6 90 71.7Q90 55.9 99.3 47.3Q108.6 38.8 125.1 38.8Q136.8 38.8 143 43.3Q149.2 47.8 149.2 54.7Q149.2 61.5 146.3 64.7Q143.3 67.8 138.1 67.8Q132.9 67.8 129.7 65.1Q126.6 62.3 126.6 56.9Q126.6 54.5 127.2 52.2H131.6Q132.5 49.5 132.5 47.4Q132.5 41.1 126.2 41.1Z","M197.4 76.8V65.6Q197.4 52.8 196 47Q194.6 41.1 189.6 41.1Q186.7 41.1 184.9 42.8Q183.1 44.4 182.4 48.2Q181.2 54.1 181.2 66.3V76.5Q181.2 90.8 182 93.7Q182.9 96.6 183.8 98.5Q185.2 101.6 189.5 101.6Q194.6 101.6 196.2 95.7Q197.4 91.5 197.4 76.8ZM222.6 70.5Q222.6 104 189.2 104Q172.8 104 164.3 95.6Q155.9 87.2 155.9 71.4Q155.9 55.7 164.9 47.2Q173.9 38.8 190.2 38.8Q206.6 38.8 214.6 46.6Q222.6 54.4 222.6 70.5Z","M228.5 40.1H260.2V52.2Q262.3 46.1 266.7 42.4Q271 38.8 279.8 38.8Q300.2 38.8 300.2 60.7V100.3H307.6V102.7H270.3V100.3H275.7V57.6Q275.7 49.7 274.7 47.4Q273.6 45.1 270.9 45.1Q266.7 45.1 263.4 50.6Q260.2 56.1 260.2 64V100.3H265.9V102.7H228.5V100.3H235.8V42.4H228.5Z","M353.7 76.8V65.6Q353.7 52.8 352.4 47Q351 41.1 346 41.1Q343.1 41.1 341.3 42.8Q339.5 44.4 338.7 48.2Q337.6 54.1 337.6 66.3V76.5Q337.6 90.8 338.4 93.7Q339.3 96.6 340.2 98.5Q341.6 101.6 345.8 101.6Q351 101.6 352.6 95.7Q353.7 91.5 353.7 76.8ZM379 70.5Q379 104 345.6 104Q329.1 104 320.7 95.6Q312.3 87.2 312.3 71.4Q312.3 55.7 321.3 47.2Q330.3 38.8 346.6 38.8Q362.9 38.8 371 46.6Q379 54.4 379 70.5Z","M384.6 40.1H416.3V52.2Q420.7 38.8 435.5 38.8Q450.3 38.8 453.4 53Q458 38.8 472.8 38.8Q492.1 38.8 492.1 60.7V100.3H499.5V102.7H463V100.3H467.6V57.6Q467.6 47.6 465.9 45.9Q465.1 45.1 463.8 45.1Q460 45.1 457.1 50.2Q454.2 55.3 454.2 63.2V100.3H459V102.7H425.2V100.3H429.8V57.6Q429.8 47.6 428.1 45.9Q427.3 45.1 426 45.1Q422.3 45.1 419.3 50.7Q416.3 56.3 416.3 64V100.3H421.1V102.7H384.6V100.3H391.9V42.4H384.6Z","M513.3 30.7 521.6 5.6 527.8 4.3Q531.8 3.4 534 5.3Q536.2 7.2 536.2 10.4Q536.2 13.6 532.4 17.1L514.7 31.7ZM502.9 40.1H535.1V100.3H542.5V102.7H503.4V100.3H510.7V42.4H502.9Z","M578.7 71.8H582.5V61.6Q582.5 49.2 581.1 44.9Q579.7 40.6 575.8 40.6Q573.4 40.6 571.5 41.9Q569.6 43.1 569.6 45.3Q569.6 47.4 570.4 49.7H573.7Q574.7 52.4 574.7 56.3Q574.7 60.2 571.4 63Q568.1 65.9 563.1 65.9Q551.8 65.9 551.8 54.9Q551.8 38.8 579.3 38.8Q595 38.8 601 44.1Q606.9 49.4 606.9 63.6V90.3Q606.9 97.2 610.8 97.2Q615.2 97.2 616 83.6L618 83.7Q617.5 95.3 613.6 99.7Q609.8 104 601.1 104Q585.4 104 583 94.3Q581.3 99.3 577.9 101.6Q574.4 104 567.9 104Q548.4 104 548.4 88.1Q548.4 78.7 555.8 75.3Q563.3 71.8 578.7 71.8ZM582.5 86.1V73.9H581.6Q573.4 73.9 573.4 85.8V88Q573.4 94.8 574.1 96.8Q574.8 98.7 576.9 98.7Q578.9 98.7 580.7 95.4Q582.5 92 582.5 86.1Z"]},{"w":540,"c":"#D42220","s":14,"d":["M10.5 10 6.7 9.2V7.1H35.2L68.4 48.9V12.1Q68.4 11 68 10.6Q67.5 10.3 66.1 10L62.4 9.2V7.1H78V9.2L74.2 10Q72.7 10.3 72.2 10.7Q71.7 11.1 71.7 12.2V79.3H68L16.3 13.8V74.2Q16.3 75.3 16.7 75.7Q17.2 76.1 18.6 76.4L22.4 77.2V79.3H6.7V77.2L10.5 76.4Q12 76.1 12.5 75.6Q13 75.2 13 74.1V12.2Q13 11.1 12.5 10.7Q12 10.3 10.5 10Z","M125.6 76.3Q130.5 76.3 134.3 74.8Q138 73.4 142 70.7L143.4 72.7Q133.8 80.5 118 80.5Q103.8 80.5 95.6 73.6Q87.4 66.8 87.4 53.6Q87.4 41.1 95.8 34.5Q104.1 27.9 119.2 27.9Q127.7 27.9 133.6 30.6Q139.5 33.3 142.3 37.8Q145.1 42.2 145.1 47.7Q145.1 50.5 144.6 52.9H108.6Q108.7 64.3 112.3 70.3Q115.9 76.3 125.6 76.3ZM108.6 50.2H126V42.5Q126 36.2 124.5 33.3Q123 30.4 118.5 30.4Q112.9 30.4 110.8 35.1Q108.7 39.9 108.6 50.2Z","M205.4 28.7Q202.6 28.7 200.8 29.9Q213.9 33.6 213.9 44.7Q213.9 53.7 206.8 57.7Q199.7 61.6 186.7 61.6Q179.4 61.6 174 60.3Q170.8 60.5 168.4 61.4Q166 62.2 166 63.7Q166 65.2 167.3 66Q168.6 66.8 171.5 67.2Q174.4 67.7 181.1 68.3L198.6 70Q206.1 70.7 210.4 72.3Q214.8 73.9 216.8 76.9Q218.8 80 218.8 84.9Q218.8 91.5 214.1 95.8Q209.3 100.1 201.7 102Q194.2 104 185.6 104Q173.4 104 165.5 100.6Q157.6 97.3 157.6 90.5Q157.6 86.2 161 83.8Q164.4 81.4 170 80.7Q158.2 77.9 158.2 69.7Q158.2 60.7 169.2 58.7Q159.5 54.5 159.5 44.7Q159.5 35.8 166.5 31.9Q173.6 28.1 186.7 28.1Q193 28.3 197.6 29.2Q200.6 24.6 206 21.7Q211.3 18.7 218.8 18.7L216.4 30.6H215.2L212.7 29.9Q208.5 28.7 205.4 28.7ZM194.9 44.7Q194.9 37.6 193.2 34.2Q191.5 30.7 186.7 30.7Q181.8 30.7 180.1 34.2Q178.4 37.6 178.4 44.7Q178.4 52.1 180.1 55.6Q181.8 59.1 186.7 59.1Q191.5 59.1 193.2 55.6Q194.9 52.1 194.9 44.7ZM173.1 81.3Q171.7 84.2 171.7 88.6Q171.7 95 174.8 98.1Q177.9 101.2 186.4 101.2Q196.3 101.2 201.7 98.8Q207.2 96.4 207.2 91.6Q207.2 88.9 206.1 87.6Q205 86.2 202.6 85.4Q200.1 84.6 195.2 84.1L180.7 82.5Q175.2 81.7 173.1 81.3Z","M261.8 80.5Q246.3 80.5 238 74Q229.7 67.5 229.7 54.2Q229.7 40.9 238 34.4Q246.3 27.9 261.8 27.9Q277.4 27.9 285.7 34.4Q294 40.9 294 54.2Q294 67.5 285.7 74Q277.4 80.5 261.8 80.5ZM261.8 77.8Q266.3 77.8 268.5 75.5Q270.8 73.3 271.7 68.3Q272.6 63.4 272.6 54.2Q272.6 45 271.7 40.1Q270.8 35.1 268.5 32.9Q266.3 30.6 261.8 30.6Q257.4 30.6 255.1 32.9Q252.9 35.1 252 40.1Q251.1 45 251.1 54.2Q251.1 63.4 252 68.3Q252.9 73.3 255.1 75.5Q257.4 77.8 261.8 77.8Z","M360.4 32 359.2 45.5H357.2Q355 37.9 351.5 34.3Q347.9 30.6 341.1 30.6Q333.6 30.6 330.4 35.9Q327.3 41.1 327.3 51.4Q327.3 60 328.6 65.2Q330 70.5 333.5 73.2Q337 76 343.4 76Q348.2 76 352.2 74.6Q356.3 73.2 360.2 70.5L361.5 72.5Q356.7 76.2 350.6 78.3Q344.6 80.5 336.6 80.5Q322 80.5 313.9 73.8Q305.9 67.1 305.9 53.6Q305.9 40.8 314.3 34.4Q322.8 27.9 339.3 27.9Q352.1 27.9 360.4 32Z","M376.3 12.7Q376.3 8.4 379.2 6.2Q382 4 386.9 4Q391.7 4 394.6 6.2Q397.5 8.4 397.5 12.7Q397.5 16.9 394.6 19.1Q391.7 21.3 386.9 21.3Q382 21.3 379.2 19.1Q376.3 16.9 376.3 12.7ZM370.5 77.4 374.1 76.6Q375.6 76.3 376.1 75.9Q376.6 75.4 376.6 74.3V35.3Q376.6 34.2 376.1 33.8Q375.6 33.4 374.1 33.1L370.5 32.2V30.4L395.2 27.3H397.2V74.3Q397.2 75.4 397.7 75.9Q398.1 76.3 399.7 76.6L403.3 77.4V79.3H370.5Z","M444.8 80.5Q429.3 80.5 421 74Q412.7 67.5 412.7 54.2Q412.7 40.9 421 34.4Q429.3 27.9 444.8 27.9Q460.4 27.9 468.7 34.4Q477 40.9 477 54.2Q477 67.5 468.7 74Q460.4 80.5 444.8 80.5ZM444.8 77.8Q449.3 77.8 451.5 75.5Q453.8 73.3 454.7 68.3Q455.5 63.4 455.5 54.2Q455.5 45 454.7 40.1Q453.8 35.1 451.5 32.9Q449.3 30.6 444.8 30.6Q440.4 30.6 438.1 32.9Q435.9 35.1 435 40.1Q434.1 45 434.1 54.2Q434.1 63.4 435 68.3Q435.9 73.3 438.1 75.5Q440.4 77.8 444.8 77.8Z","M520.8 71.5Q520.8 69.1 519.6 67.5Q518.3 66 515.6 64.7Q513 63.5 507.1 61.3Q497.1 57.7 492.9 53.8Q488.6 50 488.6 43.2Q488.6 35.4 494.4 31.7Q500.2 27.9 511.9 27.9Q517.9 27.9 523.7 29.1Q529.5 30.3 532.7 31.8L531.4 44.2H529.7Q526.9 37.3 523 33.7Q519.1 30.2 511.6 30.2Q506.9 30.2 504.3 31.5Q501.7 32.8 501.7 36.2Q501.7 38.5 502.9 40Q504.1 41.4 506.6 42.7Q509.2 43.9 515 46.3Q523.5 49.7 527.8 52.1Q532.1 54.6 534.2 57.8Q536.3 61 536.3 65.9Q536.3 73.6 530.3 77Q524.4 80.5 512.6 80.5Q506.3 80.5 499.4 79.3Q492.6 78.1 489.2 76.6L490.6 62.6H492.4Q494.2 70.7 498.9 74.4Q503.7 78 511.3 78Q516.2 78 518.5 76.6Q520.8 75.1 520.8 71.5Z"]}];
+const word=i=>{const t=TYPE[i],all=t.d.join('');return `<svg viewBox="0 0 ${t.w} 108" aria-hidden="true"><clipPath id="k${i}"><path d="${all}"/></clipPath><path d="${all}" fill="${t.c}"/><path d="${all}" clip-path="url(#k${i})" fill="none" stroke="#0b0704" stroke-width="${t.s}"/></svg>`};
+pager.innerHTML=N.map((n,i)=>`<section class="page p${i}" aria-label="${n}"><div class="leaf"><div class="sheet"><div class="ears"><span>Edición de la mañana</span><span class="date"></span><span>Cali, Colombia</span></div><div class="mast"><b>Acto</b><svg class="eye" viewBox="14 14 64 36" aria-hidden="true"><g class="lid"><path d="M18 32Q46 4 74 32Q46 60 18 32Z" fill="#f2e4c0" stroke="#130c06" stroke-width="4"/><circle cx="46" cy="32" r="11" fill="#130c06"/><circle cx="50" cy="28" r="3" fill="#fff"/></g></svg><b>Observador</b></div><h1 class="name" aria-label="${n}">${word(i)}</h1><div class="rule"></div><div class="strip"></div><p class="msg">Abriendo la edición…</p></div></div><div class="burn"></div><div class="fold"></div></section>`).join('');
+pager.scrollLeft=0*pager.clientWidth;
+}
+</script>
+<script type="module">
+{
+// #seccion-codigo-escena: the story, and its moving picture, that the widget's photo stands for.
+const [SEC,CODE,FILM]=location.hash.slice(1).split('-'),HERE=Math.max(0,['industria','economia','negocios'].indexOf(SEC));addEventListener('hashchange',()=>location.reload());
+const codeOf=t=>{let n=7;for(const c of t)n=(n*31+c.codePointAt(0))%99991;return String(n)};
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=String(txt).replace(/ %/g,'\u00a0%');return e};
+let D=null;
+
+const RULES=[[/disc\b/i,'disc','ajedrez'],[/ingl[eé]s/i,'habla'],[/ancla/i,'ancla'],[/\btrm\b|d[oó]lar|peso colomb/i,'dolar','monedas'],[/petr[oó]leo|brent|\bwti\b|barril|opep|gasolina/i,'petroleo'],[/colcap|bolsa\b|acciones\b|wall street/i,'bolsa'],[/genfar|farma|medicament|laboratorio/i,'linea:farma','linea:caja'],[/bebida|pl[aá]stico|gaseosa|cerve|jugo|licor|postob|envase/i,'linea:botella','linea:farma','linea:caja','fabrica'],[/fr[ií]o|refriger|congelad/i,'frio'],[/empaque|cart[oó]n|papel|pañal|l[aá]cte|leche|alimento/i,'linea:caja','fabrica'],[/pasos fronter|frontera|carretera|transport/i,'camion','puerto'],[/puerto|buenaventura|export|import|arancel|contenedor/i,'puerto','camion'],[/plantas? nueva|parque industrial|molinos|construc|terreno|lote |megaobra|zona franca|reconstruc/i,'obra','fabrica'],[/planta|f[aá]brica|producci|industrial/i,'fabrica','obra','linea:caja'],
+ [/salario|m[ií]nimo|empleo|n[oó]mina|trabajador|salud|contratista|pensi/i,'gente','sello'],[/compra|fusi[oó]n|adquier|acuerdo|firma|alianza|contrato/i,'pluma','ajedrez'],[/tasa|banco|inter[eé]s|inflaci|cr[eé]dito/i,'banco','monedas'],[/renta|impuesto|iva\b|patrimonio|presupuesto|recaudo|deuda/i,'monedas','banco','sello'],[/ley|decreto|resoluci|ordenanza|fallo/i,'sello','banco'],[/batna|zopa|concesi|empat|inter[eé]s|m[eé]todo|negocia/i,'ajedrez','pluma']];
+/* ---------- The gazette ---------- */
+const NAMES=['Industria','Economía','Negocios'],IDS=['industria','economia','negocios'],BASE=[['fabrica','linea:caja','camion','obra'],['bolsa','monedas','banco'],['ajedrez','pluma','habla']];
+const pager=document.getElementById('pager'),pages=[...pager.children];
+// Which GIF goes with a story: by the words of its title, then of its note.
+const filmOf=(r,i,used)=>{const c=[];for(const x of [r.titulo,r.nota])for(const [q,...f] of RULES)if(q.test(x||''))c.push(...f);if(r.estado)c.push('sello');c.push(...BASE[i]);const n=c.find(x=>!used.has(x))??c[0];used.add(n);const g=n.split(':').pop();return g==='sello'&&/anunci|estudio|proyecto|tr[aá]mite|debate|falta/i.test(r.estado||'')?'tramite':g};
+const some=v=>typeof v==='string'&&v.trim()?v.trim():'', cap=v=>v[0].toUpperCase()+v.slice(1);
+const SIGN={up:'M9 2l7 8h-4v6H6v-6H2z',down:'M9 16l7-8h-4V2H6v6H2z',same:'M2 5h14v3H2zM2 11h14v3H2z'};
+const who=r=>{const d=mk('dl','who');[['beneficia','Beneficia','up'],['perjudica','Perjudica','down'],['igual','No cambia','same']].forEach(([k,n,m])=>{const v=some(r[k]);if(!v)return;const e=mk('div'),t=mk('dt','');t.innerHTML=`<svg viewBox="0 0 18 18" aria-hidden="true"><path d="${SIGN[m]}" fill="currentColor"/></svg>`;t.append(n);e.append(t,mk('dd','',cap(v)));d.append(e)});return d};
+const lines=v=>{const w=String(v).replace(/ %/g,'\u00a0%').split(' '),all=w.join(' ').length,n=Math.max(2,Math.min(4,Math.round(all/13))),aim=all/n,out=[];let l='';for(const x of w){if(l&&out.length<n-1&&(l+' '+x).length>aim+(x.length>6?1:3)){out.push(l);l=x}else l=l?l+' '+x:x}out.push(l);return out};
+const SQUEEZE=[.6,1.15,.5],fit=(el,W,most,k=1)=>{el.style.fontSize='100px';el.style.fontSize=Math.min(most,Math.floor(W/Math.max(1,el.offsetWidth*k)*995)/10)+'px'};
+const fitAll=()=>pages.forEach(p=>{const q=p.querySelector('.mast'),W=p.querySelector('.name').clientWidth;q.style.fontSize='40px';q.style.fontSize=40*(W-12)/([...q.querySelectorAll('b')].reduce((a,e)=>a+e.offsetWidth,0)+58)+'px';p.querySelectorAll('.big span').forEach((e,j)=>fit(e,W,W*.42,SQUEEZE[j%3]))});
+
+const gif=(r,first)=>{const e=mk('img');e.src='gif/'+r.film+'.gif';e.alt='';e.width=360;e.height=300;e.decoding='async';if(!first)e.loading='lazy';return e};
+const HAND='<svg class="hand" viewBox="0 0 60 30" aria-hidden="true"><path d="M2 6h11v19H2z"/><path d="M15 7c6-1 9-5 15-5 3 0 4 3 1 5l-3 2h26c4 0 4 6 0 6H37c3 0 3 5 0 5 2 1 1 5-1 5 1 2 0 4-3 4H22c-3 0-5-2-7-2z"/></svg>';
+const BESIDE=['Valle, Cauca y Nariño','Dólar, tasas y bolsa','Método, caso y frase'];
+const box=(cls,head,txt)=>{const e=mk('div',cls);e.append(mk('b','',head),mk('span','',txt));return e};
+// The headline: capitals of old wood type, each line set to the full measure, in another cut.
+const wood=(q,t)=>q.replaceChildren(...lines(t.toUpperCase()).map((l,j)=>{const e=mk('span','cut'+j%3+(/[ÁÉÍÓÚÑÜ]/.test(l)?' high':''),l+' ');e.style.animationDelay=j*.1+'s';return e}));
+const section=i=>{const page=pages[i],w=page.querySelector('.sheet'),leaf=page.querySelector('.leaf'),id=IDS[i],used=new Set(),put=(tag,cls,into=w)=>{const e=mk(tag,cls);into.append(e);return e};
+ const d=new Date(D.at),ok=!isNaN(d),same=ok&&d.toDateString()===new Date().toDateString(),days=ok?Math.floor((Date.now()-d)/864e5):0;
+ page.querySelector('.msg').remove();page.querySelector('.date').textContent=ok?cap(d.toLocaleDateString('es-CO',{weekday:'long'}))+' '+d.getDate()+' de '+d.toLocaleDateString('es-CO',{month:'long'})+(days>1?`, hace ${days} días`:''):'';
+ const list=(l,law)=>(Array.isArray(l)?l:[]).filter(r=>r&&r.titulo).map(r=>({...r,estado:law?r.estado||'Reciente':''})),news=list(D[id]),laws=i===2?[]:list(D[i?'decEconomia':'decIndustria'],1);[...news,...laws].forEach(r=>r.film=filmOf(r,i,used));
+ // The strip under the name: what is due today, the dollar, the method of the week.
+ const strip=page.querySelector('.strip'),hoy=some(D[id+'Hoy']),v=(D.trmSerie||[]).map(q=>+q.valor),n=v.length,x=n>1?v[n-1]-v[n-2]:0;
+ if(hoy)strip.append(box('black',same?'Hoy':'Previsto',hoy));if(D.trm)strip.append(box('','Dólar TRM',D.trm+(x?(x<0?', baja $':', sube $')+Math.abs(x).toLocaleString('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2}):'')));if(some(D.metodo))strip.append(box('','Método',D.metodo));
+ const tag=put('div','tag'),big=put('h2','big'),pair=put('div','pair');put('p','beside',pair).textContent=BESIDE[i];const frame=put('div','frame',pair),body=put('div','text');
+ const lists=[],head=(t,l)=>{const h=put('h2','sec');h.innerHTML=HAND;h.append(mk('span','',t));lists.push([put('div','list'),l])};
+ if(laws.length)head('Decisiones políticas',laws);if(news.length>1||laws.length&&news.length)head(i===2?'Más para negociar':'Más noticias',news);
+ const end=put('p','index');NAMES.forEach((m,k)=>{const c=(D[IDS[k]]||[]).length+(k===2?0:(D[k?'decEconomia':'decIndustria']||[]).length);end.append(mk(k===i?'b':'span','',m),mk('strong','',c))});
+ const lead=r=>{wood(big,r?r.titulo:'Sin novedades hoy');tag.innerHTML=HAND;tag.append(mk('span','',r?.estado||'Primera plana'));
+  body.replaceChildren();if(r){body.append(mk('p','note',r.nota));if(r.estado)body.append(who(r));const s=mk('p','src');if(/^https:\/\//.test(r.url||'')){const a=mk('a','','Leer en '+r.fuente);a.href=r.url;a.target='_blank';a.rel='noopener';s.append(a)}else s.textContent=r.fuente||'';body.append(s)}
+  frame.replaceChildren(gif(r??{film:BASE[i][0].split(':').pop()},i===HERE));
+  lists.forEach(([q,l])=>q.replaceChildren(...l.filter(x=>x!==r).map((x,k)=>{const b=mk('button','way'+k%4),p=mk('div','pic');p.append(gif(x));const h=mk('h3','',x.titulo),s=x.estado?[mk('span','state',x.estado)]:[];b.append(...(k%2?[h,...s,p]:[...s,p,h]),mk('p','',x.nota));if(x.estado)b.append(who(x));b.onclick=()=>{lead(x);leaf.scrollTo({top:0,behavior:'smooth'})};return b})));fitAll()};
+ const hit=i===HERE&&[...news,...laws].find(r=>codeOf(r.titulo)===CODE);if(hit&&/^[a-z]+$/.test(FILM||''))hit.film=FILM;lead(hit||news[0]||laws[0])};
+
+// Turning the page: the leaf swings on its spine while the finger moves it.
+let now=HERE,width=pager.clientWidth,asked=0;pager.scrollTo({left:HERE*width,behavior:'instant'});
+const swing=()=>{asked=0;const p=pager.scrollLeft/(pager.clientWidth||1);if(Math.abs(p-Math.round(p))<.02)now=Math.round(p);pages.forEach((e,i)=>{const o=Math.max(-1,Math.min(1,i-p)),leaf=e.querySelector('.leaf'),fold=e.querySelector('.fold'),rest=Math.abs(o)<.004||Math.abs(o)>.996;leaf.style.transformOrigin=o<0?'100% 50%':'0 50%';leaf.style.transform=rest?'':`rotateY(${(-o*26).toFixed(2)}deg)`;fold.style.opacity=rest?0:Math.abs(o)*.8;fold.style.transform=o<0?'scaleX(-1)':''})};
+const go=i=>pager.scrollTo({left:Math.max(0,Math.min(2,i))*pager.clientWidth,behavior:'smooth'});
+pager.addEventListener('scroll',()=>{asked||=requestAnimationFrame(swing)},{passive:true});
+// Where the app keeps the swipe for itself, or at the first and last page, the finger still turns: after Negocios comes Industria.
+let from=null;pager.addEventListener('touchstart',e=>{const t=e.touches[0];from=e.touches.length===1?{x:t.clientX,y:t.clientY,s:pager.scrollLeft}:null},{passive:true});
+pager.addEventListener('touchend',e=>{if(!from)return;const t=e.changedTouches[0],dx=t.clientX-from.x,dy=t.clientY-from.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3&&Math.abs(pager.scrollLeft-from.s)<12){const i=(now+(dx<0?1:-1)+3)%3;Math.abs(i-now)===2?pager.scrollTo({left:i*pager.clientWidth,behavior:'instant'}):go(i)}from=null},{passive:true});
+addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(now+k)}});
+new ResizeObserver(()=>{const W=pager.clientWidth;if(W!==width){width=W;pager.scrollTo({left:now*W,behavior:'instant'})}fitAll()}).observe(pager);
+fitAll();Promise.allSettled(['Alfa Slab One','Abril Fatface','League Gothic','Ultra','Rye'].map(f=>document.fonts.load('40px "'+f+'"'))).then(fitAll);
+
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('data');return r.json()}).then(d=>{D=d;[0,1,2].forEach(section)}).catch(e=>{console.error(e);document.querySelectorAll('.msg').forEach(m=>m.textContent='No se pudo abrir la edición. Cierra la página y ábrela de nuevo.')});
+}
+</script>
+</body>
+</html>
