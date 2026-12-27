@@ -127,7 +127,7 @@ const section=i=>{const page=pages[i],w=page.querySelector('.sheet'),leaf=page.q
   body.replaceChildren();if(r){body.append(mk('p','note',r.nota));if(r.estado)body.append(who(r));const s=mk('p','src');if(/^https:\/\//.test(r.url||'')){const a=mk('a','','Leer en '+r.fuente);a.href=r.url;a.target='_blank';a.rel='noopener';s.append(a)}else s.textContent=r.fuente||'';body.append(s)}
   frame.replaceChildren(gif(r??{film:BASE[i][0].split(':').pop()},i===HERE));
   lists.forEach(([q,l])=>q.replaceChildren(...l.filter(x=>x!==r).map((x,k)=>{const b=mk('button','way'+k%4),p=mk('div','pic');p.append(gif(x));const h=mk('h3','',x.titulo),s=x.estado?[mk('span','state',x.estado)]:[];b.append(...(k%2?[h,...s,p]:[...s,p,h]),mk('p','',x.nota));if(x.estado)b.append(who(x));b.onclick=()=>{lead(x);leaf.scrollTo({top:0,behavior:'smooth'})};return b})));fitAll()};
- const hit=i===HERE&&[...news,...laws].find(r=>codeOf(r.titulo)===CODE);if(hit&&/^[a-z]+$/.test(FILM||''))hit.film=FILM;lead(hit||news[0]||laws[0])};
+ const hit=i===HERE&&[...news,...laws].find(r=>codeOf(r.titulo)===CODE);if(hit&&/^[a-z]+$/.test(FILM||''))hit.film=FILM;lead(hit||news[0]||laws[0]);if(hit)setTimeout(()=>{const q=frame.getBoundingClientRect(),h=leaf.clientHeight;leaf.scrollBy({top:q.top-Math.max(12,(h-q.height)/2),behavior:'smooth'})},1300)};
 
 // Turning the page: the leaf swings on its spine while the finger moves it.
 let now=HERE,width=pager.clientWidth,asked=0;pager.scrollTo({left:HERE*width,behavior:'instant'});
